@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manager Dashboard</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <header>
+        <h1>Leave Manager</h1>
+        <a href="/logout">Logout</a>
+    </header>
+
+    <h2>Welcome, Manager!</h2>
+    <p>Manager Dashboard</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <h2>Pending Leave Requests</h2>
+
+    <table>
+        <tr>
+            <th>Employee</th>
+            <th>From Date</th>
+            <th>To Date</th>
+            <th>Days</th>
+            <th>Reason</th>
+            <th>Action</th>
+        </tr>
+
+        {% for item in requests %}
+        <tr>
+            <td>{{ item['username'] }}</td>
+            <td>{{ item['from_date'] }}</td>
+            <td>{{ item['to_date'] }}</td>
+            <td>{{ item['days'] }}</td>
+            <td>{{ item['reason'] }}</td>
+            <td>
+                <a href="/approve/{{ item['id'] }}">Approve</a>
+                |
+                <a href="/reject/{{ item['id'] }}">Reject</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="6">No pending leave requests.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>

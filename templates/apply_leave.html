@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Apply for Leave</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="login-box">
+
+    <h1>Apply for Leave</h1>
+    <p>Enter your leave details</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="error">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <label>From Date</label>
+        <input type="date" name="from_date" required>
+
+        <label>To Date</label>
+        <input type="date" name="to_date" required>
+
+        <label>Reason</label>
+        <textarea name="reason"
+                  placeholder="Enter reason for leave"
+                  required></textarea>
+
+        <button type="submit">Submit Request</button>
+
+    </form>
+
+    <p><a href="/dashboard">Back to Dashboard</a></p>
+
+</div>
+
+</body>
+</html>

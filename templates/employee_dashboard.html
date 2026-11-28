@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Dashboard</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <header>
+        <h1>Leave Manager</h1>
+        <a href="/logout">Logout</a>
+    </header>
+
+    <h2>Welcome, {{ employee['username'] }}!</h2>
+    <p>Employee Dashboard</p>
+
+    <div class="balance">
+        <h3>Available Leave Balance</h3>
+        <h1>{{ employee['leave_balance'] }} Days</h1>
+    </div>
+
+    <a href="/apply-leave" class="apply-btn">
+        + Apply for Leave
+    </a>
+
+    <h2>My Leave Requests</h2>
+    {% with messages = get_flashed_messages() %}
+    {% for message in messages %}
+        <p style="color: blue; font-weight: bold;">
+            {{ message }}
+        </p>
+    {% endfor %}
+    {% endwith %}
+
+    <table>
+        <tr>
+            <th>From Date</th>
+            <th>To Date</th>
+            <th>Days</th>
+            <th>Reason</th>
+            <th>Status</th>
+        </tr>
+
+        {% for request in requests %}
+        <tr>
+            <td>{{ request['from_date'] }}</td>
+            <td>{{ request['to_date'] }}</td>
+            <td>{{ request['days'] }}</td>
+            <td>{{ request['reason'] }}</td>
+            <td>{{ request['status'] }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5">No leave requests yet.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+</body>
+</html>
